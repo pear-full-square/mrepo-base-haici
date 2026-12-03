@@ -27,12 +27,14 @@ test('feedback: recorded where the command would run, in words: the command as i
   t.ok((await feedback(exec, { uri: ['main', 'x'], args: ['x', 'crud/create', 'a b'], flags: { log: 'debug' } })).startsWith('Feedback on crud/create x "a b" --flags log=debug recorded'), 'its arguments as typed, its other flags kept')
   t.ok((await feedback(exec, { uri: ['request', 'done/*'], args: ['x', 'crud/read'], flags: { layer: 'request' } })).startsWith('Feedback on crud/read done/* --flags layer=request recorded'), 'at another layer: its URI as written there')
   t.ok((await feedback(exec, { uri: ['main', 'x'], args: ['x', 'nope/thing'] })).startsWith('Feedback on nope/thing x recorded'), 'a command the door would refuse: recorded all the same')
+  t.ok((await feedback(exec, { uri: ['main', 'x'], args: ['x', 'Crud/read_2'] })).startsWith('Feedback on Crud/read_2 x recorded'), 'any <protocol>/<action> as written: nothing of its shape checked')
 })
 
 test('feedback: no text, no command', async (t) => {
   const exec = execution()
   await t.exception(feedback(exec, { uri: ['main', 'x'], args: [] }), /missing argument: text/)
   await t.exception(feedback(exec, { uri: ['main', 'x'], args: ['some text'] }), /missing argument: command/)
+  await t.exception(feedback(exec, { uri: ['main', 'x'], args: ['some text', 'two words'] }), /missing argument: command/, 'a command a word: <protocol>[/<action>]')
 })
 
 test('read: the feedback recorded here, newest first, found by its entry in whatever order the log gives, the request haici/feedback\'s own or one it ran inside; a record that does not read skipped; none said', async (t) => {

@@ -12,7 +12,7 @@ import { asWritten } from 'mrepo-base-request'
 export async function feedback (exec, { uri = ['.'], args = [], flags = {} }) {
   const [text, first, ...given] = args
   if (typeof text !== 'string' || !text.trim()) throw new Error('missing argument: text (the feedback, then the command it is on)')
-  if (typeof first !== 'string' || !/^[a-z][a-z0-9-]*(\/[a-z][a-z0-9-]*)?$/.test(first)) throw new Error('missing argument: command (<protocol>/<action> [<argument>...])')
+  if (typeof first !== 'string' || !/^[^\s/]+(\/[^\s/]+)?$/.test(first)) throw new Error('missing argument: command (<protocol>/<action> [<argument>...])')
   const protocols = exec.runtime.protocols ?? {}
   const [protocol, action = protocols[protocol]?.default ?? null] = first.split('/')
   // the command as its writer would type it: its URI at its layer, its

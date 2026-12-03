@@ -13,7 +13,8 @@ feedback <text>` on the command itself.
 - `uri`: the command's URI, where it would run.
 - `args`: the text, then the command's `<protocol>/<action>` (the
   protocol alone: its default action), then its own arguments.
-- `flags`: the command's other flags, kept in the command as understood.
+- `flags`: the command's other flags, kept in the command as understood;
+  asked directly, the flags written are taken as the command's.
 
 ## Returns
 
@@ -24,7 +25,8 @@ written; nothing attached (the record as it is with `haicc --raw`).
 ## Errors
 
 - No text: `missing argument: text`.
-- No command after it: `missing argument: command`.
+- No command after it, or one not a word (`<protocol>[/<action>]`, its
+  shape not checked further): `missing argument: command`.
 
 ## Design
 
