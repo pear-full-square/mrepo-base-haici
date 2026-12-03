@@ -43,8 +43,19 @@ haicc host crud/read "done/*[value/value/protocol='haici']" --flags layer=reques
   `help/annotate`'s; a position reached by a hop (`haicc docs
   haici/feedback . "<text>" info/get`).
 - **Its answer in words**, no type (the same; nothing acts on its
-  fields): `Feedback on <command> recorded: request <id>.`, then `To read
-  it back: <command>`; the record as it is with `haicc --raw`.
+  fields): `Feedback on <command> recorded: request <id>. To read it
+  back: haici/read .`, the id said once; the record as it is with `haicc
+  --raw`.
+- **A log entry of its own, what finds it** (the human, 2026-12-03: "agreed, go ahead", on the opening review): `feedback` at `info` in
+  its request's log, `<command>: <text>`; feedback given inside another
+  request (at an ordinary node through `goto`, a script's line, a hook's)
+  is that request's record, its form not `haici`'s: the entry is there
+  all the same.
+- **Read back here, `haici/read`** (the same): the feedback recorded in
+  this mrepo, newest first, from its request log through `exec.xpath`,
+  each its request, its command and its text, in words: every mrepo
+  has haici, not every one crud; the request type is not read at a
+  terminal. The smallest first piece of the loop.
 
 ## Tests
 
