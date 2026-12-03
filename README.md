@@ -35,10 +35,16 @@ haicc host crud/read "done/*[value/value/protocol='haici']" --flags layer=reques
   mrepo where the feedback was made". Any process may leave feedback
   anywhere as part of its execution; nothing is sent on to a central
   place.
-- **Short, natural language, a fixed place each**: the answer's lines
-  (`answer`), what the `haicc` command prints; the id and the command to
-  read it back in places of their own; the record as it is with `haicc
-  --raw`.
+- **Brought over, stage 1** (the human, 2026-12-03: "Go ahead"; "Put it in it's own package"): `feedback` on today's
+  runtime, the flag and the direct form; the loop (the request log read,
+  findings, proposals) later, each a design of its own.
+- **The direct form's URI is the command's** (the same): `haici/feedback
+  <URI> <text> <protocol>/<action> ...`, where the command would run, as
+  `help/annotate`'s; a position reached by a hop (`haicc docs
+  haici/feedback . "<text>" info/get`).
+- **Its answer in words**, no type (the same; nothing acts on its
+  fields): `Feedback on <command> recorded: request <id>.`, then `To read
+  it back: <command>`; the record as it is with `haicc --raw`.
 
 ## Tests
 
