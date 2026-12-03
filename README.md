@@ -1,6 +1,6 @@
 # mrepo-base-haici
 
-The mrepo haici protocol: human ai continuous improvement; feedback on a command, recorded in the request log.
+The mrepo haici protocol: human ai continuous improvement; feedback on a command, recorded in the request log, read back.
 
 `--flags feedback <text>` on a command makes it `haici/feedback` at the
 same URI (`mrepo-base-request`, the flag `feedback`): recorded by the
@@ -63,4 +63,4 @@ haicc rt haici/read .
 
 ## Tests
 
-- `brittle-bare test/*.test.js` (Bare installed): feedback on an execution written for it: recorded, nothing written, its answer; no text, no command; each test by its name in [test/](test/).
+- `brittle-bare test/*.test.js` (Bare installed): feedback on an execution written for it, recorded in words, its log entry, nothing written; no text, no command; `read` over the request log stood in, feedback found in its own request and in one it ran inside; each test by its name in [test/](test/).
