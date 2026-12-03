@@ -1,6 +1,6 @@
 # mrepo-base-haici
 
-The mrepo haici protocol: human ai continuous improvement; feedback on a command, recorded in the request log, read back.
+The mrepo haici protocol: human ai continuous improvement; feedback on a command, recorded, read back.
 
 `--flags feedback <text>` on a command makes it `haici/feedback` at the
 same URI (`mrepo-base-request`, the flag `feedback`): recorded by the

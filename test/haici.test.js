@@ -35,14 +35,16 @@ test('feedback: no text, no command', async (t) => {
   await t.exception(feedback(exec, { uri: ['main', 'x'], args: ['some text'] }), /missing argument: command/)
 })
 
-test('read: the feedback recorded here, newest first, found by its entry, the request haici/feedback\'s own or one it ran inside; a record that does not read skipped; none said', async (t) => {
+test('read: the feedback recorded here, newest first, found by its entry in whatever order the log gives, the request haici/feedback\'s own or one it ran inside; a record that does not read skipped; none said', async (t) => {
   const entry = line => ({ time: '2026-12-03T10:00:00.000Z', level: 'info', event: EVENT, line })
   const done = [
-    { offset: 3, value: { form: { protocol: 'haicc', action: 'goto' }, processing: { log: [{ level: 'verbose', event: 'haicc.goto.executed here', line: 'x' }, entry('service/stop .: stopping should say why')] } } },
+    { offset: 1, value: { form: { protocol: 'haici', action: 'feedback' }, processing: { log: [entry('crud/read swarms: the list is empty')] } } },
     'garbled',
-    { offset: 2, value: { form: { protocol: 'crud', action: 'read' }, processing: { log: [{ level: 'info', event: 'crud.read.feedback', line: 'not haici\'s' }] } } },
-    { offset: 1, value: { form: { protocol: 'haici', action: 'feedback' }, processing: { log: [entry('crud/read swarms: the list is empty')] } } }
+    { offset: 3, value: { form: { protocol: 'haicc', action: 'goto' }, processing: { log: [{ level: 'verbose', event: 'haicc.goto.executed here', line: 'x' }, entry('service/stop .: stopping should say why')] } } },
+    { offset: 2, value: { form: { protocol: 'crud', action: 'read' }, processing: { log: [{ level: 'info', event: 'crud.read.feedback', line: 'not haici\'s' }] } } }
   ]
   t.is(await read(execution({ done })), '2 feedback recorded here, newest first:\nrequest 3: service/stop .: stopping should say why\nrequest 1: crud/read swarms: the list is empty', 'each its request and its entry\'s line whole; one run inside a haicc/goto request found; another protocol\'s event of the same name not')
-  t.is(await read(execution()), 'No feedback recorded here.', 'none: said')
+  const none = execution()
+  t.is(await read(none), 'No feedback recorded here.', 'none: said')
+  t.alike(none.logged, [['verbose', 'read', 'Read 0 records of the request log: 0 feedback found.']], 'what it read, logged')
 })

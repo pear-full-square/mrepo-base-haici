@@ -25,8 +25,9 @@ None of its own (happy path).
   (the execution prefixes the protocol and the action); matched exactly.
   Feedback run inside another request (`goto` at an ordinary node, a
   script's line, a hook's) is in that request's record, found the same.
-- **Every record read**: `request/done` through `exec.xpath`, newest
-  first, 50 at a time; a record that does not read skipped. It grows
+- **Every record read**: `request/done` through `exec.xpath`, 50 at a
+  time; a record that does not read skipped; what is found sorted by its
+  request, newest first, a record's entries in the order logged. It grows
   with the history: acceptable on the happy path, the loop's to narrow.
 - **Not with crud**: crud is not in every mrepo, and a request record
   read with it is attached by a type the terminal does not read.
