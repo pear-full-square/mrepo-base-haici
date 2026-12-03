@@ -15,10 +15,9 @@ request's record is the store. Offered by `haiccing/base-package-haici`.
 ## Commands
 
 ```
-haicc host crud/read swarms --flags feedback the list is empty, a swarm was expected
-haicc host haici/feedback swarms "the list is empty" crud/read
-haicc host crud/read "done/*[@offset=<id>]" --flags layer=request
-haicc host crud/read "done/*[value/value/protocol='haici']" --flags layer=request
+haicc rt service/stop --flags feedback stopping should say why
+haicc rt haici/feedback . "stopping should say why" service/stop
+haicc rt haici/read .
 ```
 
 ## Design
@@ -53,7 +52,12 @@ haicc host crud/read "done/*[value/value/protocol='haici']" --flags layer=reques
   all the same.
 - **Read back here, `haici/read`** (the same): the feedback recorded in
   this mrepo, newest first, from its request log through `exec.xpath`,
-  each its request, its command and its text, in words: every mrepo
+  each its request and its entry's line whole (`<command>: <text>`, not
+  split: a quoted argument or a text may hold `: `), in words; found by
+  the stored event exactly, `haici.feedback.feedback`; offered at any URI,
+  the whole mrepo's in this stage (the human, 2026-12-03: "agreed, go ahead", on the re-review); every record read, 50 at a time,
+  a record that does not read skipped: it grows with the history,
+  acceptable on the happy path. Why: every mrepo
   has haici, not every one crud; the request type is not read at a
   terminal. The smallest first piece of the loop.
 
