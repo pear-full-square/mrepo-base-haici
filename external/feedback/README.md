@@ -13,31 +13,34 @@ feedback <text>` on the command itself.
 - `uri`: the command's URI, where it would run.
 - `args`: the text, then the command's `<protocol>/<action>` (the
   protocol alone: its default action), then its own arguments.
-- `flags`: the command's other flags, kept in the command as understood.
+- `flags`: the command's other flags, kept in the command as understood;
+  asked directly, the flags written are taken as the command's.
 
 ## Returns
 
-`{ feedback, on, id, read, answer }`: `recorded`; the command as
-understood; the request's id (`exec.id`), what is acted on, in a fixed
-place; the command that reads it back here (`crud/read "done/*[@offset=<id>]"
---flags layer=request`: its record's address); `answer`, the same in natural language, a line
-each, what the `haicc` command prints (the record with `--raw`).
+In words: `Feedback on <command> recorded: request <id>. To read it
+back: haici/read .`, the command as written at its layer, its flags as
+written; nothing attached (the record as it is with `haicc --raw`).
 
 ## Errors
 
 - No text: `missing argument: text`.
-- No command after it: `missing argument: command`.
+- No command after it, or one not a word (`<protocol>[/<action>]`, its
+  shape not checked further): `missing argument: command`.
 
 ## Design
 
 - **The request log is the store** (the team, 2026-11-20): it writes
   nothing; its request's record holds the text and the command (its
-  arguments) and its answer, in `request/done` once done, under its
-  offset: its address `done/*[@offset=<id>]`, read with
-  `layer=request`.
+  arguments), its answer and a `feedback` entry in its log, at `info`,
+  `<command>: <text>` (stored as `haici.feedback.feedback`): what
+  `haici/read` finds, in this request's record or, run inside another
+  request (`goto` at an ordinary node, a script's line, a hook's), in
+  that one's.
 - **Nothing of the command executed**, nor checked: feedback can be
-  given on anything that exists as a command, one the door would refuse
-  too.
+  given on anything that exists as a command (`<protocol>/<action>`: a
+  protocol alone that is not loaded fails before the rewrite), one the
+  door would refuse too.
 - **Where it stands**: the command it answers is written here, at the
-  mrepo it runs in; from the terminal, after the position typed
-  (`haicc host ...`).
+  mrepo it runs in, at its layer (as `help/annotate`'s); from the
+  terminal, after the position typed (`haicc rt ...`).
